@@ -1,6 +1,4 @@
 # Tracking Debug Messages
-
-## Overview
 We can track clients' debug messages by `aware_debug` table on an AWARE database.
 This section describes tracking techniques of debug messages on the `aware_debug` table.
 
