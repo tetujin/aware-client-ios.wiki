@@ -1,5 +1,5 @@
 # Tutorial for Developing a New Sensor
-You can add a new sensor as built-in sensors to AWARE iOS. AWARE can manage to save and upload the sensor data if you follow our strategies. In this section, I'll describe how to develop a new sensor(SampleSensor) on AWARE iOS.
+You can add a new sensor as built-in sensors to AWARE iOS. AWARE can manage to save and upload the sensor data if you follow our strategies. This section describes how to develop a new sensor(SampleSensor) on AWARE iOS.
 
 ## Process 
 1. Prepare to develop the AWARE iOS on your Xcode
