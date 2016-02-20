@@ -4,7 +4,7 @@ This section describes tracking techniques of debug messages on the `aware_debug
 
 
 ## Trace AWARE iOS Events Using aware_debug Table
-When an AWARE iOS client joins a study (after reading a QR code), the client creates an `aware_debug` table on the AWARE database. To the table, AWARE iOS stores debug messages such as progresses of data upload, software updates, and application creash reports.
+When an AWARE iOS client joins a study (after reading a QR code), the client creates an `aware_debug` table on the AWARE database. To the table, AWARE iOS stores debug messages such as the progress of data upload, software updates, and application crash reports.
 
 The table structure is as follow:
 
@@ -23,7 +23,7 @@ The table structure is as follow:
 | battery   |int    |current battery level (schale=0-100%, unknown=-100)|
 | battery_state |int|current battery state (0=unknown, 1=unplegged, 2=charging, 3=full)|
 
-### Track the application error, worning and creashes messages
+### Track the application error, warning and crash messages
 
 Please search the `type` field with event types(0=unknown, 1=information, 2=error, 3=warning, 4=crash) on the `aware_debu` table. 
 
