@@ -25,7 +25,7 @@ The table structure is as follow:
 
 ### Track the application error, warning and crash messages
 
-Please search the `type` field with event types(0=unknown, 1=information, 2=error, 3=warning, 4=crash) on the `aware_debu` table. 
+Please search the `type` field with event types(0=unknown, 1=information, 2=error, 3=warning, 4=crash) on the `aware_debug` table. 
 
 ```
 select * from aware_debug where type=2;
@@ -41,7 +41,7 @@ select * from aware_debug where event like "%KB/s%";
 
 
 ### Check progress of software update
-Please search `event` table with `%software%`.
+Please search `event` field with `%software%`.
 
 ```
 select * from aware_debug where event like "%sotware%";
@@ -49,7 +49,7 @@ select * from aware_debug where event like "%sotware%";
 
 
 ### Show progress of data upload
-Please search `event` table with `%[%]%/%` or `%[sensor_name]%/%`;
+Please search `event` field with `%[%]%/%` or `%[sensor_name]%/%`;
 
 ```
 select * from aware_debug where event like "%[%]%/%";
