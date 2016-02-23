@@ -139,7 +139,7 @@ For example:
     [self setBufferSize:100];
     
     // Start a sensing timer
-    uploadTimer = [NSTimer scheduledTimerWithTimeInterval:0.1f
+    sensingTimer = [NSTimer scheduledTimerWithTimeInterval:0.1f
                                              target:self
                                            selector:@selector(getData)
                                            userInfo:nil
