@@ -49,7 +49,7 @@ A sample of a header file(SampleSensor.h):
 
 
 ### 3. Implement delegates of AWARESensor class
-The AWARESensor has two delegates for start/stop the sensor and sync stored data with a database on an AWARE server. 
+The AWARESensor has two delegates for start/stop the sensor. 
 
 The delegates are as follows:
 
@@ -76,7 +76,6 @@ A sample SampleSensor.m:
 #import "SampleSensor.h"
 
 @implementation SampleSensor {
-    NSTimer * uploadTimer;
     NSTimer * sensingTimer;
 }
 
@@ -110,7 +109,6 @@ After implementing the delegates, please fill out the initializer and the delega
 - startSensor:
     - This is a common method to start a sensor. You should do following operations on this method:
         - Send a table to create query using `-createTable:` method on a superclass.
-        - Start an upload timer with an upload interval
         - Start a sensing timer and save the sensed data to local storage with `-saveData:` method
         - (Option) Get sensing frequency from settings
         - (Option) Set a buffer size for reducing file access
@@ -123,7 +121,6 @@ For example:
 ```
 @implementation SampleSensor {
     NSTimer * sensingTimer;
-    NSTimer * uploadTimer;
 }
 
 - (instancetype) initWithSensorName:(NSString *)sensorName withAwareStudy:(AWAREStudy *)study{
@@ -137,13 +134,6 @@ For example:
     // Send a table create query
     NSLog(@"[%@] Create Telephony Sensor Table", [self getSensorName]);
     [self createTable];
-    
-    // Start a data uploader
-    uploadTimer = [NSTimer scheduledTimerWithTimeInterval:upInterval
-                                             target:self
-                                           selector:@selector(syncAwareDB)
-                                           userInfo:nil
-                                            repeats:YES];
     
     // Set a buffer size for sensing
     [self setBufferSize:100];
@@ -176,7 +166,6 @@ For example:
 }
 
 -(BOOL) stopSensor{
-    [uploadTimer invalidate];
     [sensingTimer invalidate];
     return YES;
 }
